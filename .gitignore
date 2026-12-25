@@ -1,0 +1,5 @@
+node_modules/
+dist/
+docs/demo.mp4
+.env
+*.key

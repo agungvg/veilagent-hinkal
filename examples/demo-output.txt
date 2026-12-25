@@ -1,0 +1,14 @@
+
+> veilagent@0.1.0 demo
+> npm run build && node dist/src/cli.js demo
+
+
+> veilagent@0.1.0 build
+> tsc -p tsconfig.json
+
+status {"chainId":56,"backend":"simulated","settlement":"SIMULATED_SETTLEMENT_NOT_ONCHAIN","guardrails":{"maxPerPaymentWei":"100000000000000000","maxPerDayWei":"500000000000000000","allowlistSize":1,"allowlistEnforced":true,"spentTodayWei":"0","killSwitch":false},"sends":0}
+blocked (allowlist): recipient 0x2222222222222222222222222222222222222222 not in allowlist
+blocked (cap): amount 200000000000000000 exceeds per-payment cap 100000000000000000
+private_send {"recipient":"0x1111111111111111111111111111111111111111","amountWei":"50000000000000000","token":"0x55d398326f99059ff775485246999027b3197955","settlement":"SIMULATED_SETTLEMENT_NOT_ONCHAIN","scheduleId":"sim-1","recipients":["0x1111111111111111111111111111111111111111"],"amounts":["50000000000000000"],"txHash":null}
+balances {"chainId":56,"balances":[{"chainId":56,"erc20Address":"0x55d398326f99059ff775485246999027b3197955","balance":"200000000000000000","settlement":"SIMULATED_SETTLEMENT_NOT_ONCHAIN"}]}
+disclosure {"scope":"all","commitment":"8e0c5bfe9257ab8d2e96ae9f8bd67460a064d3c100829f9a226177f28ac846d5","settlement":"SIMULATED_SETTLEMENT_NOT_ONCHAIN","note":"Auditor receives Hinkal viewing/nullifying key out-of-band from wallet owner (read-only, cannot spend); this commitment binds the disclosed set. Agent never exports the key."}

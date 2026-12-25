@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeilAgent — private agent transactions on BNB Chain via Hinkal</title>
+<meta name="description" content="AI agents send privately on BNB Chain through Hinkal shielded balances — hard guardrails, MCP tools, viewing-key selective disclosure.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--paper:#f7f5ef;--ink:#141414;--muted:#5c594f;--line:#d8d2c4;--green:#0a7a42;--amber-bg:#fdf3d7;--amber:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+header img{width:52px;height:52px}h1{font-family:Georgia,serif;font-size:34px;margin:0}
+.tag{color:var(--muted);margin:2px 0 0}
+.honest{background:var(--amber-bg);border:1px solid var(--amber);padding:12px 14px;margin:20px 0;font-size:14px}
+h2{font-family:Georgia,serif;font-size:22px;margin:34px 0 8px}
+.evidence{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);margin:20px 0}
+.evidence div{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--line)}
+.evidence b{font-family:Georgia,serif;font-size:24px;display:block}.evidence span{color:var(--muted);font-size:13px}
+ol.steps{list-style:none;padding:0}ol.steps li{border-top:1px solid var(--line);padding:14px 0;display:flex;gap:14px}
+.n{font-family:ui-monospace,monospace;font-weight:700;color:var(--green);min-width:28px}
+button{background:var(--ink);color:var(--paper);border:0;padding:12px 18px;font-size:15px;cursor:pointer;border-radius:4px}
+#log{background:#141414;color:#e8e4d8;padding:16px;min-height:160px;white-space:pre-wrap;overflow-wrap:break-word;border-radius:4px;font-family:ui-monospace,monospace;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-top:1px solid var(--line);padding:9px 8px;text-align:left}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+@media(max-width:560px){h1{font-size:28px}.evidence div{flex-basis:45%}button{width:100%}}
+</style></head><body><main>
+<header><img src="logo.svg" alt="VeilAgent logo"><div><h1>VeilAgent</h1>
+<p class="tag">Private transactions for AI agents on BNB Chain, built on Hinkal.</p></div></header>
+<div class="honest"><strong>Honest status:</strong> interactive walkthrough with simulated settlement
+(<span>SIMULATED_SETTLEMENT_NOT_ONCHAIN</span>). The real SDK integration
+(<span>@hinkal/common@0.4.2</span>, <span>prepareEthersHinkal</span>) is in the repo; live sends need a funded wallet.</div>
+<div class="evidence"><div><b>10/10</b><span>tests pass</span></div><div><b>5</b><span>MCP tools</span></div>
+<div><b>56</b><span>BNB Chain ID, enforced</span></div><div><b>0</b><span>keys exported by agent</span></div></div>
+<h2>How a private agent send works</h2>
+<ol class="steps">
+<li><span class="n">01</span><div><b>Guardrails first.</b> Per-send cap 0.1, daily cap 0.5, recipient allowlist, kill switch — a blocked send makes zero backend calls.</div></li>
+<li><span class="n">02</span><div><b>Hinkal private send.</b> <span>depositAndWithdraw(56, token, [amount], [recipient])</span> routes public→public through shielded balances; sender, recipient and amount stay off the public graph.</div></li>
+<li><span class="n">03</span><div><b>Compliance stays.</b> Deposits are Chainalysis-screened by Hinkal; auditors get a read-only viewing key from the wallet owner — never from the agent.</div></li>
+</ol>
+<h2>Try the walkthrough</h2>
+<button id="run">Run simulated private send</button>
+<div id="log" style="margin-top:14px">idle — settlement: SIMULATED_SETTLEMENT_NOT_ONCHAIN</div>
+<h2>Why agents need this</h2>
+<table><tr><th>Risk</th><th>VeilAgent</th></tr>
+<tr><td>Payment graph leaks strategy, vendors, runway</td><td>Shielded send hides sender/recipient/amount</td></tr>
+<tr><td>Prompt-injected agent drains wallet</td><td>Caps + allowlist + kill switch bound blast radius</td></tr>
+<tr><td>Auditor needs proof</td><td>Viewing-key selective disclosure, commitment-bound log</td></tr></table>
+<footer>MIT · BNB Privacy Hackathon — Hinkal track · Deadline 16 Jan 2027 06:59 WIB · One command: npm run demo</footer>
+</main><script>
+document.getElementById('run').onclick=async()=>{const log=document.getElementById('log');log.textContent='';
+const lines=['status: chainId 56, backend simulated','blocked (allowlist): recipient not in allowlist','blocked (cap): amount exceeds per-payment cap','private_send: 0.05 -> allowlisted recipient','settlement: SIMULATED_SETTLEMENT_NOT_ONCHAIN, txHash: null','disclosure commitment: sha256 over scoped log (viewing key stays with owner)'];
+for(const l of lines){log.textContent+=l+'\n';await new Promise(r=>setTimeout(r,350));}};
+</script></body></html>

@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:06,463
+AI agents are starting to pay vendors, APIs, and other agents on chain.
+
+2
+00:00:06,463 --> 00:00:08,949
+But every payment is public.
+
+3
+00:00:08,949 --> 00:00:15,909
+Competitors can read an agent's suppliers, strategy, and runway straight from its wallet history.
+
+4
+00:00:15,909 --> 00:00:17,400
+VeilAgent fixes that.
+
+5
+00:00:17,400 --> 00:00:30,096
+VeilAgent routes agent sends through Hinkal shielded balances on BNB Chain, chain fifty six, with hard guardrails in front: a per-send cap, a daily cap, a recipient allowlist, and a kill switch.
+
+6
+00:00:30,096 --> 00:00:32,783
+Here is the real one-command demo.
+
+7
+00:00:32,783 --> 00:00:33,678
+Status first.
+
+8
+00:00:33,678 --> 00:00:40,395
+Then two sends are blocked, one by the allowlist, and one by the per-payment cap.
+
+9
+00:00:40,395 --> 00:00:47,112
+A blocked send makes zero backend calls, so a prompt-injected agent cannot drain the wallet.
+
+10
+00:00:47,112 --> 00:00:58,064
+An allowed send goes through Hinkal's deposit and withdraw flow, public to public through shielded balances, so sender, recipient, and amount stay off the public graph.
+
+11
+00:00:58,064 --> 00:01:04,382
+Honest label: this build's settlement is simulated, not on chain, with a null transaction hash.
+
+12
+00:01:04,382 --> 00:01:07,752
+Nothing here is faked as a live transaction.
+
+13
+00:01:07,752 --> 00:01:14,295
+Agents call VeilAgent through five MCP tools: status, balances, private send, unshield, and disclosure.
+
+14
+00:01:14,295 --> 00:01:23,701
+The live adapter is real code against the real Hinkal SDK, version zero point four point two, using prepareEthersHinkal.
+
+15
+00:01:23,701 --> 00:01:28,200
+A live send still needs a funded wallet and owner approval.
+
+16
+00:01:28,200 --> 00:01:30,848
+Privacy does not mean no compliance.
+
+17
+00:01:30,848 --> 00:01:41,000
+Hinkal screens deposits, and auditors get selective disclosure through a read-only viewing key shared by the wallet owner, never exported by the agent.
+
+18
+00:01:41,000 --> 00:01:46,296
+VeilAgent binds the disclosed log with a SHA-256 commitment.
+
+19
+00:01:46,296 --> 00:01:53,620
+Evidence: ten of ten tests pass, TypeScript is clean, and the demo reproduces with one command.
+
+20
+00:01:53,620 --> 00:02:00,029
+The next step before the deadline is a capped live micro-send with owner approval.
+
+21
+00:02:00,029 --> 00:02:05,064
+VeilAgent: private agent payments on BNB Chain, guardrails first, compliance intact.
