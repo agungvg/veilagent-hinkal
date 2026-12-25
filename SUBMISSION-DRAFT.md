@@ -1,18 +1,18 @@
 # VeilAgent — submission draft (DO NOT SUBMIT without Lyso review/tap)
 
 Track: BNB Privacy Hackathon — Hinkal track ($2,500). Deadline per POC-REPORT:
-16 Jan 2027 06:59 WIB. Status: local only — nothing published, deployed,
-posted, or submitted. Settlement in this build is simulated and labeled
+16 Jan 2027 06:59 WIB. Status: repo published + web deployed 2026-12-25 (Lyso approved);
+video/X/submit still pending his tap. Settlement in this build is simulated and labeled
 `SIMULATED_SETTLEMENT_NOT_ONCHAIN` (`txHash: null`); no mainnet tx.
 
 ## Description (231/300 chars)
 
 VeilAgent: private AI-agent payments on BNB Chain via Hinkal shielded balances — hard guardrails (caps, allowlist, kill switch), 5 MCP tools, viewing-key selective disclosure. Simulated settlement labeled; live SDK adapter ready.
 
-## Links (4 placeholders — fill only after Lyso-approved publish/deploy/post)
+## Links (repo + web live 2026-12-25; video + X placeholders remain)
 
-1. Repo: [LINK: repo — publish pending Lyso tap]
-2. Live demo / web: [LINK: web — deploy pending Lyso tap]
+1. Repo: https://github.com/agungvg/veilagent-hinkal (public, main, 33 files, secret-grep clean)
+2. Live demo / web: https://veilagent-hinkal.vercel.app (Vercel production personal agungvg, deployment dpl_3UpaSm6bbYMQetwvXyx7WSao59MY READY, HTTP 200 + security headers verified, mobile screenshot viewed)
 3. Demo video: [LINK: video — upload of docs/demo.mp4 pending Lyso tap]
 4. X post/thread: [LINK: X — post pending Lyso tap]
 
@@ -55,11 +55,12 @@ VeilAgent: private AI-agent payments on BNB Chain via Hinkal shielded balances �
 
 5/6 Honest status: this build's settlement is SIMULATED_SETTLEMENT_NOT_ONCHAIN (txHash: null). Live adapter is real code vs @hinkal/common@0.4.2 prepareEthersHinkal; live send needs funded wallet + owner approval. 10/10 tests, tsc clean.
 
-6/6 5 MCP tools any agent can call: veil_status, veil_balances, veil_private_send, veil_unshield, veil_disclosure. Repo: [LINK: repo] · Live demo: [LINK: web] · Built for BNB Privacy Hackathon, Hinkal track.
+6/6 5 MCP tools any agent can call: veil_status, veil_balances, veil_private_send, veil_unshield, veil_disclosure. Repo: https://github.com/agungvg/veilagent-hinkal · Live demo: https://veilagent-hinkal.vercel.app · Built for BNB Privacy Hackathon, Hinkal track.
 
 ## Pre-submit checklist (Lyso tap each)
 
 - [ ] Re-check signed-in HackQuest rubric/scope + exact link fields
 - [ ] Capped live micro-send (funded wallet, owner approval) or submit simulated-labeled as-is
-- [ ] Publish repo, deploy web, upload video, post X thread → replace 4 placeholders
+- [x] Publish repo + deploy web (2026-12-25)
+- [ ] Upload video, post X thread → replace remaining 2 placeholders
 - [ ] Final secret-grep + tests + tsc on the exact submitted tree
